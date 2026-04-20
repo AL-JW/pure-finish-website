@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pure Finish Mobile Detailing — Rhinelander, WI</title>
+    <meta
+      name="description"
+      content="Premium mobile detailing with a focus on high-end vehicles. Servings the Northwoods. We come to you."
+    />
+
+    <!-- EmailJS — sign up free at emailjs.com -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      // STEP 1: Replace with your EmailJS Public Key (Account > API Keys)
+      emailjs.init("wBlx6pnTW2UdPo1bV");
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --accent: #c9956a;
+        --accent-dark: #a87550;
+        --navy: #0a1628;
+        --navy-mid: #0d1f38;
+        --navy-light: #1a2e4a;
+        --text-bright: #ffffff;
+        --text-muted: #7a9cc0;
+        --border: rgba(201, 149, 106, 0.2);
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--navy);
+        color: var(--text-bright);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(10, 22, 40, 0.97);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        height: 64px;
+      }
+
+      .nav-logo {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-bright);
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text-bright);
+      }
+
+      .nav-cta {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dark);
+      }
+
+      .nav-hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .nav-hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--text-bright);
+        border-radius: 2px;
+      }
+
+      /* ── HERO ── */
+      #home {
+        background: var(--navy-mid);
+        padding: 80px 5% 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 48px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .hero-text {
+        flex: 1;
+        min-width: 260px;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: var(--navy-light);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 14px;
+        border-radius: 100px;
+        margin-bottom: 20px;
+        letter-spacing: 0.04em;
+        border: 0.5px solid var(--border);
+      }
+
+      .hero-text h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+      .hero-text h1 span {
+        color: var(--accent);
+      }
+
+      .hero-text p {
+        font-size: 16px;
+        color: var(--text-muted);
+        max-width: 400px;
+        margin-bottom: 28px;
+        line-height: 1.7;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 13px 26px;
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dark);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-bright);
+        border: 0.5px solid rgba(255, 255, 255, 0.2);
+        padding: 13px 26px;
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: inline-block;
+      }
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .hero-stat {
+        background: var(--navy-light);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 20px 32px;
+        text-align: center;
+      }
+      .hero-stat .num {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--accent);
+        display: block;
+      }
+      .hero-stat .label {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: 72px 5%;
+        border-top: 1px solid var(--border-subtle);
+      }
+      section.alt {
+        background: var(--navy-mid);
+      }
+
+      .section-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .section-title {
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 700;
+        color: var(--text-bright);
+        margin-bottom: 10px;
+      }
+      .section-sub {
+        font-size: 15px;
+        color: var(--text-muted);
+        max-width: 560px;
+        margin-bottom: 40px;
+        line-height: 1.7;
+      }
+
+      /* ── SERVICES ── */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+      }
+
+      .service-card {
+        background: var(--navy-light);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        transition: transform 0.2s;
+      }
+      .service-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .service-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        background: rgba(201, 149, 106, 0.12);
+        border: 0.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+      }
+
+      .service-card h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-bright);
+        margin-bottom: 8px;
+      }
+      .service-card p {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* ── GALLERY ── */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .slider-wrap {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 0.5px solid var(--border);
+      }
+
+      .slider-label-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: var(--navy-light);
+        border-bottom: 0.5px solid var(--border);
+      }
+      .slider-label-row span {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .slider-label-row span.after {
+        color: var(--accent);
+      }
+
+      .ba-slider {
+        position: relative;
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+        cursor: ew-resize;
+        user-select: none;
+        -webkit-user-select: none;
+        background: var(--navy-light);
+      }
+
+      .ba-before,
+      .ba-after {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ba-before img,
+      .ba-after img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+
+      /* Placeholder shown until real photos are added */
+      .photo-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .photo-placeholder svg {
+        opacity: 0.2;
+      }
+      .photo-placeholder span {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.2);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .ba-after {
+        clip-path: inset(0 0 0 50%);
+      }
+
+      .ba-divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background: var(--accent);
+        transform: translateX(-50%);
+        z-index: 3;
+        pointer-events: none;
+      }
+
+      .ba-handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 38px;
+        height: 38px;
+        background: var(--accent);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+        pointer-events: none;
+      }
+
+      .slider-caption {
+        padding: 10px 14px;
+        background: var(--navy-light);
+        border-top: 0.5px solid var(--border);
+        font-size: 12px;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .gallery-hint {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        opacity: 0.7;
+      }
+
+      /* ── PRICING ── */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .price-card {
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px 20px;
+        background: var(--navy-light);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s;
+      }
+      .price-card:hover {
+        transform: translateY(-2px);
+      }
+      .price-card.featured {
+        border: 1.5px solid var(--accent);
+        background: rgba(201, 149, 106, 0.06);
+      }
+
+      .price-badge {
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(201, 149, 106, 0.15);
+        color: var(--accent);
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 100px;
+        margin-bottom: 12px;
+        border: 0.5px solid var(--border);
+        align-self: flex-start;
+      }
+
+      .price-card h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-bright);
+        margin-bottom: 4px;
+      }
+      .price-card .tagline {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+        font-style: italic;
+      }
+      .price-card ul {
+        list-style: none;
+        flex: 1;
+      }
+      .price-card ul li {
+        font-size: 13px;
+        color: var(--text-muted);
+        padding: 6px 0;
+        border-bottom: 0.5px solid var(--border-subtle);
+        line-height: 1.5;
+      }
+      .price-card ul li:last-child {
+        border-bottom: none;
+      }
+      .price-card ul li::before {
+        content: "✦ ";
+        color: var(--accent);
+        font-size: 9px;
+      }
+
+      .price-tiers {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 0.5px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .tier-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .tier-label {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .tier-price {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .addons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .addon-card {
+        background: var(--navy-light);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .addon-card span {
+        font-size: 14px;
+        color: var(--text-bright);
+      }
+      .addon-price {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .pricing-notes {
+        background: rgba(201, 149, 106, 0.06);
+        border: 0.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pricing-notes p {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .pricing-notes p::before {
+        content: "✦ ";
+        color: var(--accent);
+        font-size: 9px;
+      }
+
+      /* ── CONTACT ── */
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+      }
+
+      .contact-info h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-bright);
+        margin-bottom: 20px;
+      }
+      .contact-row {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+      .contact-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        background: rgba(201, 149, 106, 0.12);
+        border: 0.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .contact-row strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-bright);
+        margin-bottom: 2px;
+      }
+      .contact-row p {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .form-wrap h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-bright);
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 14px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px 14px;
+        border: 0.5px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-sm);
+        background: var(--navy-light);
+        color: var(--text-bright);
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--accent);
+      }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: var(--text-muted);
+      }
+      .form-group select option {
+        background: var(--navy-light);
+        color: var(--text-bright);
+      }
+      .form-group textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+
+      .form-submit {
+        width: 100%;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 13px;
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 6px;
+        transition: background 0.2s;
+      }
+      .form-submit:hover {
+        background: var(--accent-dark);
+      }
+      .form-submit:disabled {
+        background: #444;
+        cursor: not-allowed;
+      }
+
+      .form-msg {
+        margin-top: 10px;
+        font-size: 14px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        display: none;
+      }
+      .form-msg.success {
+        background: rgba(29, 158, 117, 0.15);
+        color: #5dd4a8;
+        border: 0.5px solid rgba(29, 158, 117, 0.3);
+        display: block;
+      }
+      .form-msg.error {
+        background: rgba(220, 53, 69, 0.15);
+        color: #f08090;
+        border: 0.5px solid rgba(220, 53, 69, 0.3);
+        display: block;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: #060e1a;
+        border-top: 1px solid var(--border-subtle);
+        padding: 28px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      footer .logo {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-bright);
+      }
+      footer .logo span {
+        color: var(--accent);
+      }
+      footer p {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      /* ── MOBILE ── */
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .nav-hamburger {
+          display: flex;
+        }
+        .nav-links.open {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: var(--navy);
+          border-bottom: 1px solid var(--border-subtle);
+          padding: 16px 5%;
+          gap: 16px;
+          z-index: 99;
+        }
+        #home {
+          flex-direction: column;
+          padding: 48px 5%;
+        }
+        .contact-wrap {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .services-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .pricing-grid,
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-btns {
+          flex-direction: column;
+        }
+        .btn-primary,
+        .btn-secondary {
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#home"
+        ><span>Pure Finish</span> Mobile Detailing</a
+      >
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Book Now</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+      <div class="hero-text">
+        <div class="hero-badge">Detailing for Well-Maintained Vehicles</div>
+        <h1>Your car deserves<br /><span>the finest finish</span></h1>
+        <p>
+          Premium mobile detailing designed for vehicles that are properly cared
+          for. We come to you — with the attention to detail your vehicle
+          deserves.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#contact">Reserve a Detail</a>
+          <a class="btn-secondary" href="#services">Our Services</a>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <span class="num">3 yrs</span>
+        <div class="label">Professional experience</div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-label">White-glove services</div>
+      <div class="section-title">Precision care, every detail</div>
+      <div class="section-sub">
+        Every service is performed with professional-grade products, carefully
+        chosen to protect and enhance well-maintained finishes. No shortcuts, no
+        compromises.
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#c9956a"
+              stroke-width="1.5"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <h3>Essential detail</h3>
+          <p>
+            Exterior hand wash, wheel wells, door jambs, and light spray wax — a
+            perfect regular refresh.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#c9956a"
+              stroke-width="1.5"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+          </div>
+          <h3>Interior detail</h3>
+          <p>
+            Full vacuum, surface wipe-down, floor mats, and interior glass — a
+            clean, reset cabin.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#c9956a"
+              stroke-width="1.5"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <h3>Premium detail</h3>
+          <p>
+            Full inside and out transformation — clay bar, bug and tar removal,
+            hand wax, and deep interior cleaning.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#c9956a"
+              stroke-width="1.5"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3>Ultimate detail</h3>
+          <p>
+            Near showroom condition — paint enhancement polish, carpet shampoo,
+            and leather conditioning.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="alt">
+      <div class="section-label">Results speak for themselves</div>
+      <div class="section-title">Before & after</div>
+      <div class="section-sub">
+        Drag the handle on each photo to reveal the transformation. Every
+        vehicle treated with the same attention to detail.
+      </div>
+
+      <div class="gallery-grid">
+        <!--
+        HOW TO ADD YOUR PHOTOS:
+        Replace the <div class="photo-placeholder">...</div> inside .ba-before and .ba-after
+        with an <img> tag like this:
+          <img src="your-before-photo.jpg" alt="Before detail" />
+        Make sure both photos are the same aspect ratio for best results.
+        Recommended size: 800x500px or wider.
+      -->
+
+        <div class="slider-wrap">
+          <div class="slider-label-row">
+            <span>Before</span><span class="after">After</span>
+          </div>
+          <div class="ba-slider" id="slider1">
+            <div class="ba-before">
+              <img src="images/After3.jpg" alt="Before" />
+            </div>
+            <div class="ba-after">
+              <img src="images/After4.jpg" alt="After" />
+            </div>
+            <div class="ba-divider" id="div1"></div>
+            <div class="ba-handle" id="handle1"></div>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-label-row">
+            <span>Before</span><span class="after">After</span>
+          </div>
+          <div class="ba-slider" id="slider2">
+            <div class="ba-before">
+              <img src="images/Before2.jpg" alt="Before" />
+            </div>
+            <div class="ba-after">
+              <img src="images/After2.jpg" alt="After" />
+            </div>
+            <div class="ba-divider" id="div2"></div>
+            <div class="ba-handle" id="handle2">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.5"
+              >
+                <path d="M8 4l-6 8 6 8M16 4l6 8-6 8" />
+              </svg>
+            </div>
+          </div>
+          <div class="slider-caption">
+            Ultimate detail — full interior concierge & leather conditioning
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-label-row">
+            <span>Before</span><span class="after">After</span>
+          </div>
+          <div class="ba-slider" id="slider3">
+            <div class="ba-before">
+              <img src="images/Before1.jpg" alt="Before" />
+            </div>
+            <div class="ba-after">
+              <img src="images/After1.jpg" alt="After" />
+            </div>
+            <div class="ba-divider" id="div3"></div>
+            <div class="ba-handle" id="handle3">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.5"
+              >
+                <path d="M8 4l-6 8 6 8M16 4l6 8-6 8" />
+              </svg>
+            </div>
+          </div>
+          <div class="slider-caption">
+            Ceramic coating — 2-year nano-ceramic protection applied
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-label-row">
+            <span>Before</span><span class="after">After</span>
+          </div>
+          <div class="ba-slider" id="slider4">
+            <div class="ba-before">
+              <img src="images/Before5.jpg" alt="Before" />
+            </div>
+            <div class="ba-after">
+              <img src="images/After5.jpg" alt="After" />
+            </div>
+            <div class="ba-divider" id="div4"></div>
+            <div class="ba-handle" id="handle4">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.5"
+              >
+                <path d="M8 4l-6 8 6 8M16 4l6 8-6 8" />
+              </svg>
+            </div>
+          </div>
+          <div class="slider-caption">
+            Interior detail — most of the mess was vaccummed in the before in
+            this one
+          </div>
+        </div>
+      </div>
+      <div class="gallery-hint">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="M8 4l-6 8 6 8M16 4l6 8-6 8" />
+        </svg>
+        Drag the handle left or right to compare
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="section-label">Investment</div>
+      <div class="section-title">Tailored packages</div>
+      <div class="section-sub">
+        Pricing varies based on vehicle size and condition. Heavily soiled
+        vehicles and special requests are quoted individually.
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Essential detail</h3>
+          <p class="tagline">Exterior refresh</p>
+          <ul>
+            <li>Hand wash & dry</li>
+            <li>Wheels & wheel wells</li>
+            <li>Door jambs cleaned</li>
+            <li>Light spray wax</li>
+          </ul>
+          <div class="price-tiers">
+            <div class="tier-row">
+              <span class="tier-label">Small/Midsize</span
+              ><span class="tier-price">$60</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Large/XL</span
+              ><span class="tier-price">$80</span>
+            </div>
+          </div>
+        </div>
+        <div class="price-card">
+          <h3>Interior detail</h3>
+          <p class="tagline">Clean, reset interior</p>
+          <ul>
+            <li>Full vacuum</li>
+            <li>All surfaces wiped down</li>
+            <li>Floor mats cleaned</li>
+            <li>Interior windows</li>
+          </ul>
+          <div class="price-tiers">
+            <div class="tier-row">
+              <span class="tier-label">Small</span
+              ><span class="tier-price">$140</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Midsize</span
+              ><span class="tier-price">$170</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Large</span
+              ><span class="tier-price">$190</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">XL</span
+              ><span class="tier-price">$210</span>
+            </div>
+          </div>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">Most popular</div>
+          <h3>Premium detail</h3>
+          <p class="tagline">Full transformation</p>
+          <ul>
+            <li>Everything in Essential</li>
+            <li>Everything in Interior</li>
+            <li>Clay bar treatment</li>
+            <li>Bug / tar / iron removal</li>
+            <li>Hand wax application</li>
+            <li>Deep interior cleaning</li>
+          </ul>
+          <div class="price-tiers">
+            <div class="tier-row">
+              <span class="tier-label">Small</span
+              ><span class="tier-price">$220</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Midsize</span
+              ><span class="tier-price">$260</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Large</span
+              ><span class="tier-price">$300</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">XL</span
+              ><span class="tier-price">$340</span>
+            </div>
+          </div>
+        </div>
+        <div class="price-card">
+          <h3>Ultimate detail</h3>
+          <p class="tagline">Near showroom condition</p>
+          <ul>
+            <li>Everything in Premium</li>
+            <li>Light paint enhancement</li>
+            <li>Carpet & seat shampoo</li>
+            <li>Leather conditioning</li>
+            <li>Extra detailed attention</li>
+          </ul>
+          <div class="price-tiers">
+            <div class="tier-row">
+              <span class="tier-label">Small</span
+              ><span class="tier-price">$320</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Midsize</span
+              ><span class="tier-price">$360</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">Large</span
+              ><span class="tier-price">$400</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-label">XL</span
+              ><span class="tier-price">$450</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-bottom: 14px">Add-ons</div>
+      <div class="addons-grid">
+        <div class="addon-card">
+          <span>Engine bay cleaning</span><span class="addon-price">$50</span>
+        </div>
+        <div class="addon-card">
+          <span>Ceramic coating upgrade</span
+          ><span class="addon-price">From $100</span>
+        </div>
+      </div>
+
+      <div class="pricing-notes">
+        <p>Mobile service — we come to you</p>
+        <p>Prices may vary based on vehicle condition</p>
+        <p>Heavily soiled vehicles WILL require additional charges</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="alt">
+      <div class="section-label">Reserve your appointment</div>
+      <div class="section-title">Book your Pure Finish detail</div>
+      <div class="section-sub">
+        Serving Rhinelander, WI and surrounding areas. We work around your
+        schedule — reach out to confirm availability for your vehicle.
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#c9956a"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 8.79a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 14a16 16 0 006.29 6.29l1.5-1.5a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>Phone</strong>
+              <p>(715) 891-3993</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#c9956a"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <div>
+              <strong>Email</strong>
+              <p>purefinishnorthwoods@gmail.com</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#c9956a"
+                stroke-width="1.5"
+              >
+                <circle cx="12" cy="10" r="3" />
+                <path
+                  d="M12 2a8 8 0 00-8 8c0 5.25 8 13 8 13s8-7.75 8-13a8 8 0 00-8-8z"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>Service area</strong>
+              <p>Rhinelander, WI and surrounding areas</p>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#c9956a"
+                stroke-width="1.5"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon–Sat 8am–6pm</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-wrap">
+          <h3>Reserve a booking</h3>
+          <!--
+          EMAILJS SETUP (free at emailjs.com):
+          1. Sign up and connect an email service (Gmail works great)
+          2. Create a template using: {{from_name}}, {{from_contact}}, {{vehicle}}, {{service}}, {{vehicle_size}}, {{message}}
+          3. Replace the 3 placeholder strings below
+        -->
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label for="contact">Phone or email</label>
+            <input type="text" id="contact" placeholder="(123) 456-7890" />
+          </div>
+          <div class="form-group">
+            <label for="vehicle">Vehicle</label>
+            <input
+              type="text"
+              id="vehicle"
+              placeholder="e.g. well-maintained vehicles"
+            />
+          </div>
+          <div class="form-group">
+            <label for="service">Service</label>
+            <select id="service">
+              <option>Essential detail — from $60</option>
+              <option>Interior detail — from $140</option>
+              <option>Premium detail — from $220</option>
+              <option>Ultimate detail — from $320</option>
+              <option>Add-on: Engine bay — $50</option>
+              <option>Add-on: Ceramic coating — from $100</option>
+              <option>Custom quote</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="size">Vehicle size</label>
+            <select id="size">
+              <option>Small</option>
+              <option>Midsize</option>
+              <option>Large</option>
+              <option>XL</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message (optional)</label>
+            <textarea
+              id="message"
+              placeholder="Preferred date, location, any special requests..."
+            ></textarea>
+          </div>
+          <button class="form-submit" id="submitBtn" onclick="sendBooking()">
+            Reserve my appointment
+          </button>
+          <div class="form-msg" id="formMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="logo"><span>Pure Finish</span> Mobile Detailing</div>
+      <p>© 2026 Pure Finish Mobile Detailing — Rhinelander, WI</p>
+      <p>Detailing for Well-Maintained Vehicles</p>
+    </footer>
+
+    <script>
+      /* ── Mobile nav ── */
+      document
+        .getElementById("hamburger")
+        .addEventListener("click", function () {
+          document.getElementById("navLinks").classList.toggle("open");
+        });
+      document.querySelectorAll("#navLinks a").forEach((link) => {
+        link.addEventListener("click", () =>
+          document.getElementById("navLinks").classList.remove("open"),
+        );
+      });
+
+      /* ── Before/after sliders ── */
+      function initSlider(sliderId, divId, handleId) {
+        const slider = document.getElementById(sliderId);
+        const divider = document.getElementById(divId);
+        const handle = document.getElementById(handleId);
+        const after = slider.querySelector(".ba-after");
+        let dragging = false;
+
+        function setPos(x) {
+          const rect = slider.getBoundingClientRect();
+          const pct = Math.min(
+            Math.max((x - rect.left) / rect.width, 0.02),
+            0.98,
+          );
+          const val = (pct * 100).toFixed(1) + "%";
+          divider.style.left = val;
+          handle.style.left = val;
+          after.style.clipPath = `inset(0 0 0 ${val})`;
+        }
+
+        slider.addEventListener("mousedown", (e) => {
+          dragging = true;
+          setPos(e.clientX);
+          e.preventDefault();
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (dragging) setPos(e.clientX);
+        });
+        window.addEventListener("mouseup", () => {
+          dragging = false;
+        });
+        slider.addEventListener(
+          "touchstart",
+          (e) => {
+            dragging = true;
+            setPos(e.touches[0].clientX);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          "touchmove",
+          (e) => {
+            if (dragging) setPos(e.touches[0].clientX);
+          },
+          { passive: true },
+        );
+        window.addEventListener("touchend", () => {
+          dragging = false;
+        });
+      }
+
+      initSlider("slider1", "div1", "handle1");
+      initSlider("slider2", "div2", "handle2");
+      initSlider("slider3", "div3", "handle3");
+      initSlider("slider4", "div4", "handle4");
+
+      /* ── EmailJS form ── */
+      function sendBooking() {
+        const btn = document.getElementById("submitBtn");
+        const msg = document.getElementById("formMsg");
+        const name = document.getElementById("name").value.trim();
+        const contact = document.getElementById("contact").value.trim();
+
+        if (!name || !contact) {
+          msg.textContent = "Please fill in your name and contact info.";
+          msg.className = "form-msg error";
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+        msg.className = "form-msg";
+
+        emailjs
+          .send(
+            "service_1xxz46h", // STEP 2: Your EmailJS Service ID
+            "template_3r8p32w", // STEP 3: Your EmailJS Template ID
+            {
+              from_name: name,
+              from_contact: contact,
+              vehicle: document.getElementById("vehicle").value,
+              service: document.getElementById("service").value,
+              vehicle_size: document.getElementById("size").value,
+              message: document.getElementById("message").value,
+            },
+          )
+          .then(() => {
+            msg.textContent =
+              "Your reservation request has been sent — we will be in touch shortly.";
+            msg.className = "form-msg success";
+            btn.textContent = "Reserve my appointment";
+            btn.disabled = false;
+            ["name", "contact", "vehicle", "message"].forEach(
+              (id) => (document.getElementById(id).value = ""),
+            );
+          })
+          .catch(() => {
+            msg.textContent =
+              "Something went wrong. Please call or email us directly.";
+            msg.className = "form-msg error";
+            btn.textContent = "Reserve my appointment";
+            btn.disabled = false;
+          });
+      }
+    </script>
+  </body>
+</html>
