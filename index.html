@@ -1434,10 +1434,10 @@
       function sendBooking() {
         const btn = document.getElementById("submitBtn");
         const msg = document.getElementById("formMsg");
-        const name = document.getElementById("name").value.trim();
+        const userName = document.getElementById("name").value.trim();
         const contact = document.getElementById("contact").value.trim();
 
-        if (!name || !contact) {
+        if (!userName || !contact) {
           msg.textContent = "Please fill in your name and contact info.";
           msg.className = "form-msg error";
           return;
@@ -1452,7 +1452,7 @@
             "service_1xxz46h", // STEP 2: Your EmailJS Service ID
             "template_3r8p32w", // STEP 3: Your EmailJS Template ID
             {
-              from_name: name,
+              from_name: userName,
               from_contact: contact,
               vehicle: document.getElementById("vehicle").value,
               service: document.getElementById("service").value,
